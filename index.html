@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HabitTrack — Gestor con Base de Datos PostgreSQL</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div>
+        <h1>HabitTrack <span id="estado-bd" class="badge">Conectando a BD...</span></h1>
+        <p class="subtitle">Proyecto Final • Gestor de Hábitos con Base de Datos PostgreSQL</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+
+    <!-- Tarjetas de resumen (KPIs) -->
+    <section class="kpis-grid">
+      <div class="card kpi-card">
+        <span class="kpi-label">HÁBITOS ACTIVOS</span>
+        <strong id="kpi-habitos" class="kpi-value">0</strong>
+      </div>
+      <div class="card kpi-card">
+        <span class="kpi-label">REGISTROS CUMPLIDOS</span>
+        <strong id="kpi-cumplidos" class="kpi-value text-green">0</strong>
+      </div>
+      <div class="card kpi-card">
+        <span class="kpi-label">MINUTOS TOTALES INVERTIDOS</span>
+        <strong id="kpi-minutos" class="kpi-value text-indigo">0 min</strong>
+      </div>
+    </section>
+
+    <!-- Panel principal -->
+    <section class="dashboard-grid">
+      
+      <!-- Columna izquierda: Formularios -->
+      <div class="sidebar">
+        <div class="card">
+          <h2 class="card-title text-green">+ Registrar Actividad Hoy</h2>
+          <form id="form-registro" class="form-stack">
+            <div class="form-group">
+              <label for="reg-habito">Hábito</label>
+              <select id="reg-habito" required></select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-fecha">Fecha</label>
+                <input type="date" id="reg-fecha" required />
+              </div>
+              <div class="form-group">
+                <label for="reg-minutos">Minutos</label>
+                <input type="number" id="reg-minutos" min="1" value="30" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="reg-nota">Nota (opcional)</label>
+              <input type="text" id="reg-nota" placeholder="Ej: Repasé ejercicios de la guía" />
+            </div>
+            <button type="submit" class="btn-primary btn-green">Guardar Registro</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title text-indigo">+ Nuevo Hábito</h2>
+          <form id="form-habito" class="form-stack">
+            <div class="form-group">
+              <label for="hab-titulo">Título del hábito</label>
+              <input type="text" id="hab-titulo" required placeholder="Ej: Estudiar Matemática" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="hab-area">Área</label>
+                <select id="hab-area" required></select>
+              </div>
+              <div class="form-group">
+                <label for="hab-meta">Meta diaria (min)</label>
+                <input type="number" id="hab-meta" value="45" min="5" required />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary btn-indigo">Crear Hábito</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Columna derecha: Gráficos y Tablas -->
+      <div class="content-area">
+        
+        <div class="card">
+          <h2 class="card-title">Tiempo Invertido por Área</h2>
+          <div id="grafico-areas" class="bars-container"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Progreso por Hábito</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hábito</th>
+                  <th>Área</th>
+                  <th class="text-center">Días</th>
+                  <th class="text-right">Total Min</th>
+                  <th class="text-right">Promedio</th>
+                  <th class="text-right">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-resumen"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Historial Reciente</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Hábito</th>
+                  <th>Área</th>
+                  <th class="text-right">Tiempo</th>
+                  <th>Detalle</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-historial"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
